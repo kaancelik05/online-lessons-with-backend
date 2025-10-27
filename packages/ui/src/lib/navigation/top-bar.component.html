@@ -1,0 +1,124 @@
+<header class="ol-top-bar surface-glass fade-in" [class.ol-top-bar--open]="menuOpen()">
+  <a class="ol-top-bar__brand" [routerLink]="brandRouterLink()">
+    <span class="ol-top-bar__logo">🧠</span>
+    <div>
+      <strong>{{ brand() }}</strong>
+      <small>Language Learning Platform</small>
+    </div>
+  </a>
+
+  <button class="ol-top-bar__menu" mat-icon-button (click)="toggleMenu()">
+    <mat-icon>{{ menuOpen() ? "close" : "menu" }}</mat-icon>
+  </button>
+
+  @if (hasLinks()) {
+    <nav class="ol-top-bar__links">
+      @if (menuOpen()) {
+        <div class="ol-top-bar__menu-content">
+          <div class="ol-top-bar__mobile-links">
+            @for (link of links(); track link.routerLink ?? link.label) {
+              <a
+                [routerLink]="link.routerLink"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="exactMatch"
+                class="ol-top-bar__mobile-link"
+              >
+                @if (link.icon) {
+                  <mat-icon fontIcon="{{ link.icon }}" aria-hidden="true"></mat-icon>
+                }
+                {{ link.label }}
+              </a>
+            }
+          </div>
+
+          @if (userName() || showLogout() || showLogin()) {
+            <div class="ol-top-bar__mobile-card">
+              @if (userName()) {
+                <div class="ol-top-bar__mobile-user">
+                  <div class="ol-top-bar__avatar">{{ userName() | slice:0:1 }}</div>
+                  <div>
+                    <strong>{{ userName() }}</strong>
+                    <small>Aktif Öğrenci</small>
+                  </div>
+                </div>
+              }
+              <div class="ol-top-bar__mobile-actions">
+                <ng-content></ng-content>
+                @if (showLogin()) {
+                  <button
+                    mat-flat-button
+                    color="primary"
+                    type="button"
+                    [routerLink]="loginLink()"
+                  >
+                    Giriş Yap
+                  </button>
+                }
+                @if (showLogout()) {
+                  <button
+                    mat-flat-button
+                    color="primary"
+                    type="button"
+                    (click)="handleLogoutClick()"
+                  >
+                    Çıkış Yap
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+      @for (link of links(); track link.routerLink ?? link.label) {
+        <a
+          [routerLink]="link.routerLink"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="exactMatch"
+          class="ol-top-bar__link"
+          [class.ol-top-bar__link--flat]="link.variant === 'flat'"
+          [class.ol-top-bar__link--stroked]="link.variant === 'stroked'"
+          mat-button
+        >
+          @if (link.icon) {
+            <mat-icon fontIcon="{{ link.icon }}" aria-hidden="true"></mat-icon>
+          }
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+  }
+
+  <div class="ol-top-bar__actions">
+    <ng-content></ng-content>
+
+    @if (userName()) {
+      <div class="ol-top-bar__user ol-top-bar__user--desktop">
+        <div class="ol-top-bar__avatar">{{ userName() | slice:0:1 }}</div>
+        <span>{{ userName() }}</span>
+      </div>
+    }
+
+    @if (showLogin()) {
+      <button
+        mat-stroked-button
+        color="primary"
+        type="button"
+        [routerLink]="loginLink()"
+      >
+        Giriş Yap
+      </button>
+    }
+
+    @if (showLogout()) {
+      <button
+        mat-stroked-button
+        color="primary"
+        type="button"
+        (click)="handleLogoutClick()"
+      >
+        Çıkış Yap
+      </button>
+    }
+  </div>
+</header>

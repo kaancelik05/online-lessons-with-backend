@@ -1,0 +1,15 @@
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Application/obj/Debug/net8.0/OnlineLessons.Application.csproj.AssemblyReference.cache
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Application/obj/Debug/net8.0/OnlineLessons.Application.GeneratedMSBuildEditorConfig.editorconfig
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Application/obj/Debug/net8.0/OnlineLessons.Application.AssemblyInfoInputs.cache
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Application/obj/Debug/net8.0/OnlineLessons.Application.AssemblyInfo.cs
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Application/obj/Debug/net8.0/OnlineLessons.Application.csproj.CoreCompileInputs.cache
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Application/bin/Debug/net8.0/OnlineLessons.Application.deps.json
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Application/bin/Debug/net8.0/OnlineLessons.Application.dll
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Application/bin/Debug/net8.0/OnlineLessons.Application.pdb
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Application/bin/Debug/net8.0/OnlineLessons.Domain.dll
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Application/bin/Debug/net8.0/OnlineLessons.Domain.pdb
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Application/obj/Debug/net8.0/OnlineLe.592EAD0C.Up2Date
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Application/obj/Debug/net8.0/OnlineLessons.Application.dll
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Application/obj/Debug/net8.0/refint/OnlineLessons.Application.dll
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Application/obj/Debug/net8.0/OnlineLessons.Application.pdb
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Application/obj/Debug/net8.0/ref/OnlineLessons.Application.dll

@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../dist/out-tsc/apps/web",
+    "types": [
+      "jasmine",
+      "node"
+    ],
+    "module": "esnext",
+    "target": "es2022",
+    "moduleResolution": "node"
+  },
+  "files": [
+    "src/test.ts"
+  ],
+  "include": [
+    "src/**/*.spec.ts",
+    "src/**/*.d.ts"
+  ]
+}

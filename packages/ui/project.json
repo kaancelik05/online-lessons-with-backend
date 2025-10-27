@@ -1,0 +1,31 @@
+{
+  "name": "ui",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/ui/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "test": {
+      "executor": "@angular-devkit/build-angular:karma",
+      "outputs": [
+        "{workspaceRoot}/coverage/packages/ui"
+      ],
+      "options": {
+        "main": "packages/ui/src/test.ts",
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "tsConfig": "packages/ui/tsconfig.spec.json",
+        "karmaConfig": "packages/ui/karma.conf.js",
+        "assets": [],
+        "styles": [],
+        "scripts": []
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

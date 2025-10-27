@@ -1,0 +1,62 @@
+<section class="dashboard">
+  <header class="dashboard__header surface-glass fade-in">
+    <div>
+      <h1 class="section-title">Bugün ne öğrenmek istersin?</h1>
+      <p class="section-subtitle">
+        Devam ettiğin kursları burada bul, derslerini tamamla ve başarı yüzdelerini arttır.
+      </p>
+    </div>
+    <button mat-flat-button color="primary" routerLink="/courses">
+      <mat-icon fontIcon="add_circle"></mat-icon>
+      Yeni kurs keşfet
+    </button>
+  </header>
+
+  @if (loading()) {
+    <div class="dashboard__loading surface-card">
+      <mat-progress-spinner diameter="56" mode="indeterminate"></mat-progress-spinner>
+      <span>Verilerin hazırlanıyor…</span>
+    </div>
+  } @else {
+    @if (error()) {
+      <div class="dashboard__error surface-card">
+        <p>{{ error() }}</p>
+        <button mat-stroked-button color="primary" type="button" (click)="loadEnrollments()">Tekrar Dene</button>
+      </div>
+    } @else {
+      @if (!enrollments() || !enrollments()!.length) {
+        <div class="dashboard__empty surface-card">
+          <mat-icon fontIcon="lightbulb"></mat-icon>
+          <h3>Hemen ilk kursuna kaydol</h3>
+          <p>
+            Onlarca eğitmenden canlı derslere katıl, quizler ile bilgini test et. <a routerLink="/courses">Kurs kataloğu</a>
+            seni bekliyor.
+          </p>
+        </div>
+      } @else {
+        <div class="dashboard__grid">
+          @for (enrollment of enrollments(); track enrollment.courseId) {
+            <article class="dashboard__card surface-card" [routerLink]="['/courses', enrollment.courseId]">
+              <h3>{{ enrollment.title }}</h3>
+              <p>{{ enrollment.instructorName }}</p>
+              <div class="dashboard__progress">
+                <div class="dashboard__progress-label">
+                  <span>{{ enrollment.completedLessons }}/{{ enrollment.totalLessons }} ders</span>
+                  <strong>{{ enrollment.progressPercentage | number: '1.0-1' }}%</strong>
+                </div>
+                <mat-progress-bar mode="determinate" [value]="enrollment.progressPercentage"></mat-progress-bar>
+              </div>
+              <footer class="dashboard__card-footer">
+                <span class="dashboard__card-footer-date">
+                  <mat-icon fontIcon="calendar_today"></mat-icon>
+                  {{ enrollment.enrolledAtUtc | date: 'd MMM' }} tarihinden beri
+                </span>
+                <span class="dashboard__cta">Devam et</span>
+              </footer>
+            </article>
+          }
+        </div>
+      }
+    }
+  }
+</section>

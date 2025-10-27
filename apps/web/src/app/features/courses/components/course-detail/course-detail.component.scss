@@ -1,0 +1,142 @@
+.course-detail {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+
+  &__loading,
+  &__error {
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__card {
+    padding: clamp(1.75rem, 3vw, 3rem);
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  &__header {
+    display: grid;
+    gap: 1rem;
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 1.6rem + 1.6vw, 3rem);
+      color: var(--text-primary);
+    }
+
+    p {
+      margin: 0;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+  }
+
+  &__meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.75rem;
+    color: var(--color-primary);
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  }
+
+  &__cta {
+    display: grid;
+    gap: 1rem;
+    background: rgba(237, 191, 155, 0.35);
+    border-radius: 1rem;
+    padding: clamp(1.1rem, 2vw, 1.5rem);
+
+    button {
+      justify-self: start;
+      padding-inline: 1.75rem;
+      font-weight: 600;
+    }
+  }
+
+  &__feedback {
+    margin: 0;
+    color: #c4473a;
+    font-weight: 500;
+  }
+
+  &__feedback-block {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+
+    button {
+      align-self: start;
+    }
+  }
+
+  &__progress {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  &__progress-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    span {
+      color: var(--text-secondary);
+    }
+  }
+
+  &__modules {
+    mat-expansion-panel {
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+      background: var(--surface-strong);
+      border: 1px solid var(--border-soft);
+    }
+
+    mat-list-item {
+      border-bottom: 1px solid rgba(60, 64, 68, 0.08);
+
+      mat-checkbox {
+        margin-left: 1rem;
+      }
+    }
+  }
+
+  &__lesson-error {
+    margin-top: 0.5rem;
+    color: #c4473a;
+    font-size: 0.85rem;
+  }
+
+  &__error {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    padding: 2rem;
+
+    p {
+      margin: 0;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .course-detail__meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

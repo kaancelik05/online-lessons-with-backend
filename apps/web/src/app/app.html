@@ -1,0 +1,33 @@
+<ol-page-shell>
+  @if (showTopBar()) {
+    @defer (on viewport) {
+      <ol-top-bar
+        brand="Online Lessons"
+        [brandRouterLink]="'/'"
+        [links]="authState().isAuthenticated ? navLinks : publicNavLinks"
+        [userName]="authState().displayName"
+        [showLogout]="authState().isAuthenticated"
+        [showLogin]="!authState().isAuthenticated"
+        [loginLink]="['/auth/login']"
+        (logout)="logout()"
+      >
+      </ol-top-bar>
+    } @placeholder {
+      <header class="app-top-bar-placeholder surface-glass fade-in">
+        <a routerLink="/" class="app-top-bar-placeholder__brand">Online Lessons</a>
+        <nav class="app-top-bar-placeholder__links">
+          <a routerLink="/" class="app-top-bar-placeholder__link">Anasayfa</a>
+          <a routerLink="/courses" class="app-top-bar-placeholder__link">Kurslar</a>
+        </nav>
+        <div class="app-top-bar-placeholder__actions">
+          <a routerLink="/auth/login" class="app-top-bar-placeholder__action">Giriş Yap</a>
+          <a routerLink="/auth/register" class="app-top-bar-placeholder__action app-top-bar-placeholder__action--primary">
+            Kayıt Ol
+          </a>
+        </div>
+      </header>
+    }
+  }
+
+  <router-outlet></router-outlet>
+</ol-page-shell>

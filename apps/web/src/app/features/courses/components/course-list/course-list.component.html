@@ -1,0 +1,46 @@
+<section class="courses">
+  <header class="courses__header surface-glass fade-in">
+    <div>
+      <span class="badge">Kurs Kataloğu</span>
+      <h1 class="section-title">Tek platformda onlarca dil</h1>
+      <p class="section-subtitle">
+        Seviyene ve hedeflerine göre eksiksiz bir öğrenme deneyimi.
+      </p>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="courses__loading">
+      <mat-progress-spinner diameter="64" mode="indeterminate"></mat-progress-spinner>
+    </div>
+  } @else {
+    @if (error()) {
+      <div class="courses__error surface-card">
+        <p>{{ error() }}</p>
+        <button mat-stroked-button color="primary" type="button" (click)="loadCourses()">Tekrar Dene</button>
+      </div>
+    } @else {
+      @if (courses()?.length) {
+        <div class="courses__grid">
+          @for (course of courses(); track course.id) {
+            <article class="courses__card surface-card" [routerLink]="['/courses', course.id]">
+              <div class="courses__card-header">
+                <div class="courses__card-badge">{{ course.difficulty }}</div>
+                <mat-icon fontIcon="arrow_forward"></mat-icon>
+              </div>
+              <h3>{{ course.title }}</h3>
+              <p>{{ course.instructorName }}</p>
+              <div class="courses__meta">
+                <span><mat-icon fontIcon="schedule"></mat-icon>{{ course.durationMinutes }} dk</span>
+                <span><mat-icon fontIcon="menu_book"></mat-icon>{{ course.moduleCount }} modül</span>
+                <span><mat-icon fontIcon="library_books"></mat-icon>{{ course.lessonCount }} ders</span>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <p class="courses__empty">Henüz kurs bulunamadı.</p>
+      }
+    }
+  }
+</section>

@@ -1,0 +1,108 @@
+<section class="course-detail">
+  @if (loadingCourse()) {
+    <div class="course-detail__loading surface-card">
+      <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+    </div>
+  } @else {
+    @if (course(); as course) {
+      <article class="course-detail__card surface-card fade-in">
+        <header class="course-detail__header">
+          <h1>{{ course.title }}</h1>
+          <p>{{ course.description }}</p>
+          <div class="course-detail__meta">
+            <span><mat-icon>person</mat-icon>{{ course.instructorName }}</span>
+            <span><mat-icon>schedule</mat-icon>{{ course.durationMinutes }} dk</span>
+            <span><mat-icon>military_tech</mat-icon>{{ course.difficulty }}</span>
+          </div>
+        </header>
+
+        @if (!loadingProgress() && !progress()) {
+          <section class="course-detail__cta">
+            <p>Bu kursa kayıt olun ve derslerinizi takip etmeye başlayın.</p>
+            <button mat-flat-button color="primary" (click)="enroll()" [disabled]="enrollInFlight()">
+              {{ enrollInFlight() ? 'Kaydediliyor...' : 'Kursa Katıl' }}
+            </button>
+            @if (progressError()) {
+              <div class="course-detail__feedback-block">
+                <p class="course-detail__feedback">{{ progressError() }}</p>
+                <button mat-stroked-button type="button" color="primary" (click)="retryProgress()">Tekrar Dene</button>
+              </div>
+            }
+          </section>
+        } @else {
+          @if (progress(); as value) {
+            <section class="course-detail__progress">
+              <div class="course-detail__progress-head">
+                <h2>İlerleme</h2>
+                <span>{{ value.completedLessons }}/{{ value.totalLessons }} ders</span>
+              </div>
+              <mat-progress-bar mode="determinate" [value]="value.progressPercentage"></mat-progress-bar>
+              @if (progressError()) {
+                <div class="course-detail__feedback-block">
+                  <p class="course-detail__feedback">{{ progressError() }}</p>
+                  <button mat-stroked-button type="button" color="primary" (click)="retryProgress()">Tekrar Dene</button>
+                </div>
+              }
+
+              @if (!loadingProgress()) {
+                <div class="course-detail__modules">
+                  <mat-accordion multi>
+                    @for (module of value.modules; track module.moduleId) {
+                      <mat-expansion-panel hideToggle="false">
+                        <mat-expansion-panel-header>
+                          <mat-panel-title>
+                            {{ module.order }}. {{ module.name }}
+                          </mat-panel-title>
+                          <mat-panel-description>
+                            {{ completedLessons(module) }}/{{ module.lessons.length }} ders tamamlandı
+                          </mat-panel-description>
+                        </mat-expansion-panel-header>
+
+                        <mat-list>
+                          @for (lesson of module.lessons; track lesson.lessonId) {
+                            <mat-list-item>
+                              <div matListItemIcon>
+                                <mat-icon>{{ lesson.isCompleted ? 'check_circle' : 'play_circle' }}</mat-icon>
+                              </div>
+                              <div matListItemTitle>
+                                {{ lesson.order }}. {{ lesson.title }}
+                              </div>
+                              <div matListItemLine>
+                                Süre: {{ lesson.durationMinutes }} dk
+                              </div>
+                              <div matListItemMeta>
+                                <mat-checkbox
+                                  [checked]="lesson.isCompleted"
+                                  (change)="toggleLessonCompletion(lesson.lessonId, $event.checked)"
+                                  [disabled]="getLessonUpdating(lesson.lessonId)"
+                                >
+                                  Tamamlandı
+                                </mat-checkbox>
+                              </div>
+                              @if (getLessonError(lesson.lessonId); as lessonError) {
+                                <div class="course-detail__lesson-error">{{ lessonError }}</div>
+                              }
+                            </mat-list-item>
+                          }
+                        </mat-list>
+                      </mat-expansion-panel>
+                    }
+                  </mat-accordion>
+                </div>
+              } @else {
+                <div class="course-detail__loading">
+                  <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+                </div>
+              }
+            </section>
+          }
+        }
+      </article>
+    } @else {
+      <div class="course-detail__error surface-card">
+        <p>{{ error() || 'Kurs bulunamadı.' }}</p>
+        <button mat-stroked-button type="button" color="primary" (click)="retryCourse()">Tekrar Dene</button>
+      </div>
+    }
+  }
+</section>

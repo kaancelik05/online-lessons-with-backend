@@ -1,0 +1,11 @@
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Domain/obj/Debug/net8.0/OnlineLessons.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Domain/obj/Debug/net8.0/OnlineLessons.Domain.AssemblyInfoInputs.cache
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Domain/obj/Debug/net8.0/OnlineLessons.Domain.AssemblyInfo.cs
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Domain/obj/Debug/net8.0/OnlineLessons.Domain.csproj.CoreCompileInputs.cache
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Domain/bin/Debug/net8.0/OnlineLessons.Domain.deps.json
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Domain/bin/Debug/net8.0/OnlineLessons.Domain.dll
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Domain/bin/Debug/net8.0/OnlineLessons.Domain.pdb
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Domain/obj/Debug/net8.0/OnlineLessons.Domain.dll
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Domain/obj/Debug/net8.0/refint/OnlineLessons.Domain.dll
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Domain/obj/Debug/net8.0/OnlineLessons.Domain.pdb
+/Users/kaancelik/Desktop/online-lessons/apps/api/src/OnlineLessons.Domain/obj/Debug/net8.0/ref/OnlineLessons.Domain.dll

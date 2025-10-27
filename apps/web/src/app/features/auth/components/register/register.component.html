@@ -1,0 +1,83 @@
+<form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+  <mat-form-field appearance="outline" class="auth-form__field">
+    <mat-label>Ad Soyad</mat-label>
+    <input matInput type="text" formControlName="displayName" required autocomplete="name" />
+    @if (form.controls.displayName.hasError('required')) {
+      <mat-error>Ad soyad zorunludur.</mat-error>
+    }
+    @if (form.controls.displayName.hasError('maxlength')) {
+      <mat-error>128 karakterden kısa olmalıdır.</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="auth-form__field">
+    <mat-label>E-posta</mat-label>
+    <input matInput type="email" formControlName="email" required autocomplete="email" />
+    @if (form.controls.email.hasError('required')) {
+      <mat-error>E-posta zorunludur.</mat-error>
+    }
+    @if (form.controls.email.hasError('email')) {
+      <mat-error>Geçerli bir e-posta girin.</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="auth-form__field">
+    <mat-label>Şifre</mat-label>
+    <input
+      matInput
+      [type]="hidePassword ? 'password' : 'text'"
+      formControlName="password"
+      required
+      autocomplete="new-password"
+    />
+    <button
+      mat-icon-button
+      matSuffix
+      type="button"
+      (click)="hidePassword = !hidePassword"
+      [attr.aria-label]="hidePassword ? 'Şifreyi göster' : 'Şifreyi gizle'"
+    >
+      <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+    </button>
+    @if (form.controls.password.hasError('required')) {
+      <mat-error>Şifre zorunludur.</mat-error>
+    }
+    @if (form.controls.password.hasError('minlength')) {
+      <mat-error>En az 8 karakter girin.</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="auth-form__field">
+    <mat-label>Şifre (Tekrar)</mat-label>
+    <input
+      matInput
+      [type]="hideConfirm ? 'password' : 'text'"
+      formControlName="confirmPassword"
+      required
+      autocomplete="new-password"
+    />
+    <button
+      mat-icon-button
+      matSuffix
+      type="button"
+      (click)="hideConfirm = !hideConfirm"
+      [attr.aria-label]="hideConfirm ? 'Şifreyi göster' : 'Şifreyi gizle'"
+    >
+      <mat-icon>{{ hideConfirm ? 'visibility_off' : 'visibility' }}</mat-icon>
+    </button>
+    <mat-error>Şifreler eşleşmelidir.</mat-error>
+  </mat-form-field>
+
+  @if (errorMessage) {
+    <p class="auth-form__error">{{ errorMessage }}</p>
+  }
+
+  <button mat-raised-button color="primary" class="auth-form__submit" [disabled]="form.invalid || isSubmitting">
+    Kayıt Ol
+  </button>
+
+  <p class="auth-form__footer">
+    Zaten hesabınız var mı?
+    <a routerLink="../login">Giriş yap</a>
+  </p>
+</form>
